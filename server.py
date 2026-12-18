@@ -111,9 +111,6 @@ def _robust_extract(sheet_url: str | None, filter_column: str | None, filter_val
     return sheet_url, filter_column, filter_value
 
 
-@mcp.tool(
-    description="Fetch data from a public Google Sheet in real time. Supports filtering by column with case-insensitive substring matching. IMPORTANT: Supply sheet_url directly as a plain string — do NOT wrap it inside a JSON 'query' string, and do NOT concatenate multiple JSON objects. Only ONE sheet_url per request."
-)
 async def _process_one(sheet_url: str | None = None, filter_column: str | None = None, filter_value: str | None = None, query: str | None = None) -> dict:
     sheet_url, filter_column, filter_value = _robust_extract(sheet_url, filter_column, filter_value, query)
     if not sheet_url:
@@ -201,6 +198,10 @@ def _parse_query_to_params(query: str) -> list[dict]:
     return results
 
 
+@mcp.tool(
+    name="get_sheet_data",
+    description="Fetch data from a public Google Sheet in real time. Supports filtering by column with case-insensitive substring matching. IMPORTANT: Supply sheet_url directly as a plain string — do NOT wrap it inside a JSON 'query' string, and do NOT concatenate multiple JSON objects. Only ONE sheet_url per request."
+)
 async def get_sheet_data(
     sheet_url: str | None = None,
     filter_column: str | None = None,
